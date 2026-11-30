@@ -82,7 +82,7 @@ class _MyHomePageState extends State<MyHomePage> {
               Expanded(
                 child: selectedIndex == 0
                     ? GeneratorPage()
-                    : const Placeholder(),
+                    : const FavoritesPage(),
               ),
             ],
           ),
@@ -125,6 +125,26 @@ class GeneratorPage extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class FavoritesPage extends StatelessWidget {
+  const FavoritesPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final favorites = context.watch<MyAppState>().favorites;
+    if (favorites.isEmpty) {
+      return const Center(child: Text('No favorites yet.'));
+    }
+
+    return ListView.builder(
+      itemCount: favorites.length,
+      itemBuilder: (context, index) => ListTile(
+        leading: const Icon(Icons.favorite),
+        title: Text(favorites[index].asLowerCase),
       ),
     );
   }
